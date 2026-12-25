@@ -60,7 +60,10 @@ export default function Nav() {
           {!loading && user && (
             <>
               <span className="nav-user">{user.name} · {user.role}</span>
-              <Link href="/account" onClick={closeMenu}>Change password</Link>
+              <Link href="/account" onClick={closeMenu}>My profile</Link>
+              {user.role === "admin" && (
+                <Link href="/admin/new-user" onClick={closeMenu}>Add user</Link>
+              )}
               <a href="#" onClick={(e) => { e.preventDefault(); handleLogout(); }}>
                 Log out
               </a>
